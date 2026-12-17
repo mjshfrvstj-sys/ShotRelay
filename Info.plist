@@ -1,0 +1,8 @@
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>ShotRelay</string>
+<key>CFBundleIdentifier</key><string>local.ShotRelay</string>
+<key>CFBundleName</key><string>ShotRelay</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSUIElement</key><true/>
+<key>NSDesktopFolderUsageDescription</key><string>Watch Desktop for newly saved screenshots and copy their images to the clipboard.</string>
+</dict></plist>
