@@ -4,7 +4,17 @@ Save a macOS screenshot to your Desktop and paste it with **⌘V**. ShotRelay co
 
 Use **⇧⌘3** for the full screen, **⇧⌘4** for a selection (press Space for a window), or **⇧⌘5** for the toolbar. The floating thumbnail and Markup still work. Copying happens when macOS saves the file, so finish editing or swipe the thumbnail away before pasting.
 
-## Install
+## [Download ShotRelay for Mac ↓](https://github.com/mjshfrvstj-sys/ShotRelay/releases/latest/download/ShotRelay-macOS.zip)
+
+Apple Silicon and Intel • Built for macOS 13 or later • No developer tools required
+
+1. Unzip the download and double-click **Install ShotRelay**. Choose **Install**.
+2. Allow Desktop access if prompted. Press **⇧⌘5** and choose **Options → Save to → Desktop**.
+3. Take a screenshot, wait for it to save, then press **⌘V** in Notes.
+
+The installer is ad hoc signed and not notarized. If macOS blocks it, review the source and verify the release checksum before deciding whether to allow it in **System Settings → Privacy & Security → Open Anyway**. Existing installations are left alone.
+
+## Build from source
 
 Tested on Apple Silicon with macOS 27.3. Building requires Xcode or Apple’s Command Line Tools with Swift. Run these commands as your normal user in Terminal.
 

@@ -13,13 +13,19 @@ stage=$(mktemp -d "$HOME/Library/Application Support/ShotRelay-build.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
 app="$stage/ShotRelay.app"
 exe=ShotRelay.app/Contents/MacOS/ShotRelay
-mkdir -p "$app/Contents/MacOS"
-cp -X Info.plist "$app/Contents/"
-cp -X main.swift README.md Uninstall.command "$stage/"
+if [[ -d ShotRelay.app ]]; then
+  codesign --verify --strict ShotRelay.app
+  cp -RX ShotRelay.app "$app"
+  codesign --verify --strict "$app"
+else
+  mkdir -p "$app/Contents/MacOS"
+  cp -X Info.plist "$app/Contents/"
 swiftc -O main.swift -o "$stage/$exe"
 xattr -cr "$app"
 codesign --force --sign - "$app"
 codesign --verify "$app"
+fi
+cp -X main.swift README.md Uninstall.command "$stage/"
 plutil -replace ProgramArguments.0 -string "$base/$exe" -o "$stage/local.ShotRelay.plist" Agent.plist
 mkdir -m 700 "$base"
 mv "$stage"/* "$base/"
