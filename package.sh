@@ -25,8 +25,12 @@ build() {
 }
 build main.swift "$app/Contents/MacOS/ShotRelay"
 build Installer.swift "$bundle/Contents/MacOS/Installer"
-codesign -fs - "$app"
-codesign -fs - "$bundle"
+sign=(-s -)
+if [[ -n "${DEVELOPER_ID:-}" ]]; then
+  sign=(-s "$DEVELOPER_ID" --timestamp --options runtime)
+fi
+codesign -f "${sign[@]}" "$app"
+codesign -f "${sign[@]}" "$bundle"
 codesign --verify --deep --strict "$bundle"
 (cd "$tmp" && zip -Xqr archive.zip 'Install ShotRelay.app')
 cp "$tmp/archive.zip" ShotRelay-macOS.zip

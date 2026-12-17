@@ -12,7 +12,7 @@ Apple Silicon and Intel • Built for macOS 13 or later • No developer tools r
 2. Allow Desktop access if prompted. Press **⇧⌘5** and choose **Options → Save to → Desktop**.
 3. Take a screenshot, wait for it to save, then press **⌘V** in Notes.
 
-The installer is ad hoc signed and not notarized. If macOS blocks it, review the source and verify the release checksum before deciding whether to allow it in **System Settings → Privacy & Security → Open Anyway**. Existing installations are left alone.
+Version 1.0.1 is signed with Developer ID and notarized by Apple. The installer includes a stapled notarization ticket. Existing installations are left alone. To replace an older build, use its Uninstall.command first.
 
 ## Build from source
 
